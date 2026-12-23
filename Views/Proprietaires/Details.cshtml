@@ -1,0 +1,45 @@
+@model Proprietaire
+@{ ViewData["Title"] = Model.NomComplet; }
+<a class="retour d-block" asp-action="Index">← Propriétaires</a>
+<div class="entete">
+    <div class="d-flex align-items-center gap-3">
+        <span class="avatar grand" aria-hidden="true">@Affichage.Initiales(Model)</span>
+        <div><h1>@Model.NomComplet</h1><p>Client depuis le @Model.DateInscription.ToString("dd/MM/yyyy")</p></div>
+    </div>
+    <div class="actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-discret">Modifier</a>
+    </div>
+</div>
+<div class="panneau panneau-corps">
+    <dl class="fiche">
+            <div><dt>Téléphone</dt><dd>@Model.Telephone</dd></div>
+            <div><dt>Email</dt><dd>@Model.Email</dd></div>
+            <div><dt>Adresse</dt><dd>@Model.AdressePostale</dd></div>
+    </dl>
+</div>
+<section class="panneau">
+    <div class="panneau-titre"><h2>Animaux</h2></div>
+    @if (Model.Animaux.Any())
+    {
+        <div class="table-responsive">
+        <table class="table table-hover">
+            <thead><tr><th>Animal</th><th>Race</th><th>Âge</th><th>Consultations</th></tr></thead>
+            <tbody>
+            @foreach (var a in Model.Animaux.OrderBy(x => x.Nom))
+            {
+                <tr>
+                    <td><a class="identite" asp-controller="Animaux" asp-action="Details" asp-route-id="@a.Id"><span class="avatar animal" aria-hidden="true">@Affichage.Emoji(a.Espece)</span><span>@a.Nom<small>@a.Espece</small></span></a></td>
+                    <td>@(a.Race ?? "–")</td>
+                    <td class="nombre">@a.AgeTexte</td>
+                    <td class="nombre">@a.Consultations.Count</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        </div>
+    }
+    else
+    {
+        <div class="vide"><p>Aucun animal enregistré pour ce propriétaire.</p></div>
+    }
+</section>

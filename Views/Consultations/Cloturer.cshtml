@@ -1,0 +1,37 @@
+@model Consultation
+@{
+    ViewData["Title"] = "Clôturer la consultation";
+    var cout = Model.CoutTotal > 0 ? Model.CoutTotal.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) : "";
+}
+<div class="etroit">
+    <a class="retour" asp-action="Index">← Consultations</a>
+    <div class="entete"><div><h1>Clôturer la consultation</h1><p>Après la clôture, le compte rendu et le coût ne sont plus modifiables.</p></div></div>
+    <div class="panneau panneau-corps">
+    <dl class="fiche">
+        <div><dt>Animal</dt><dd><a asp-controller="Animaux" asp-action="Details" asp-route-id="@Model.AnimalId">@Model.Animal?.Nom</a></dd></div>
+        <div><dt>Propriétaire</dt><dd>@Model.Animal?.Proprietaire?.NomComplet</dd></div>
+        <div><dt>Vétérinaire</dt><dd>@Model.Veterinaire?.NomComplet</dd></div>
+        <div><dt>Date</dt><dd>@Model.DateHeure.ToString("dd/MM/yyyy HH:mm")</dd></div>
+        <div><dt>Motif</dt><dd>@(Model.Motif ?? "–")</dd></div>
+    </dl>
+    </div>
+    <form asp-action="Cloturer" asp-route-id="@Model.Id" method="post" class="panneau panneau-corps">
+        <div asp-validation-summary="ModelOnly"></div>
+        <div class="mb-4">
+            <label asp-for="Diagnostic" class="form-label"></label>
+            <textarea asp-for="Diagnostic" class="form-control" rows="4" required></textarea>
+            <span asp-validation-for="Diagnostic"></span>
+        </div>
+        <div class="mb-4">
+            <label asp-for="TraitementPrescrit" class="form-label"></label>
+            <textarea asp-for="TraitementPrescrit" class="form-control" rows="4" required></textarea>
+            <span asp-validation-for="TraitementPrescrit"></span>
+        </div>
+        <div>
+            <label asp-for="CoutTotal" class="form-label"></label>
+            <input type="number" id="CoutTotal" name="CoutTotal" value="@cout" min="0.01" max="100000" step="0.01" class="form-control" required />
+            <span asp-validation-for="CoutTotal"></span>
+        </div>
+        <div class="pied-form"><button type="submit" class="btn btn-primary">Clôturer et facturer</button><a asp-action="Index" class="btn btn-discret">Annuler</a></div>
+    </form>
+</div>

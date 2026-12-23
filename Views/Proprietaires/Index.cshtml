@@ -1,0 +1,41 @@
+@model IEnumerable<Proprietaire>
+@{ ViewData["Title"] = "Propriétaires"; }
+<div class="entete">
+    <div><h1>Propriétaires</h1><p>Les clients du cabinet et leurs animaux</p></div>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Ajouter un propriétaire</a>
+</div>
+<form method="get" class="filtres" role="search">
+    <input type="search" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Nom, téléphone ou email" aria-label="Nom, téléphone ou email" />
+    <button type="submit" class="btn btn-discret">Rechercher</button>
+</form>
+<div class="panneau">
+@if (Model.Any())
+{
+    <div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th>Propriétaire</th><th>Téléphone</th><th>Adresse</th><th>Animaux</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><a class="identite" asp-action="Details" asp-route-id="@item.Id"><span class="avatar" aria-hidden="true">@Affichage.Initiales(item)</span><span>@item.NomComplet<small>@item.Email</small></span></a></td>
+                <td class="nombre">@item.Telephone</td>
+                <td>@item.AdressePostale</td>
+                <td class="nombre">@item.Animaux.Count</td>
+                <td>
+                    <div class="actions">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-discret">Modifier</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-supprimer">Supprimer</a>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}
+else
+{
+    <div class="vide"><i class="bi bi-people" aria-hidden="true"></i><p>Aucun propriétaire trouvé.</p></div>
+}
+</div>

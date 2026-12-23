@@ -1,0 +1,33 @@
+@model Animal
+@{ ViewData["Title"] = Model.Nom; }
+<a class="retour d-block" asp-action="Index">← Animaux</a>
+<div class="entete">
+    <div class="d-flex align-items-center gap-3">
+        <span class="avatar animal grand" aria-hidden="true">@Affichage.Emoji(Model.Espece)</span>
+        <div><h1>@Model.Nom</h1><p>@Model.Espece, @Model.AgeTexte</p></div>
+    </div>
+    <div class="actions">
+        <a asp-controller="Consultations" asp-action="Create" asp-route-animalId="@Model.Id" class="btn btn-primary">Planifier une consultation</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-discret">Modifier</a>
+    </div>
+</div>
+<div class="panneau panneau-corps">
+    <dl class="fiche">
+            <div><dt>Race</dt><dd>@(Model.Race ?? "–")</dd></div>
+            <div><dt>Date de naissance</dt><dd>@Model.DateNaissance.ToString("dd/MM/yyyy")</dd></div>
+            <div><dt>Poids</dt><dd>@Model.Poids.ToString("0.##") kg</dd></div>
+            <div><dt>Numéro de puce</dt><dd>@(Model.NumeroPuce ?? "–")</dd></div>
+            <div><dt>Propriétaire</dt><dd><a asp-controller="Proprietaires" asp-action="Details" asp-route-id="@Model.ProprietaireId">@Model.Proprietaire?.NomComplet</a></dd></div>
+    </dl>
+</div>
+<section class="panneau">
+    <div class="panneau-titre"><h2>Historique médical</h2></div>
+    @if (Model.Consultations.Any())
+    {
+        <partial name="_ListeConsultations" model="Model.Consultations.OrderByDescending(c => c.DateHeure)" />
+    }
+    else
+    {
+        <div class="vide"><p>Aucune consultation pour cet animal.</p></div>
+    }
+</section>

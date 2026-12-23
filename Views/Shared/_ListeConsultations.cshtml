@@ -1,0 +1,19 @@
+@model IEnumerable<Consultation>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th>Date</th><th>Animal</th><th>Vétérinaire</th><th>Motif</th><th>Statut</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td class="nombre">@c.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@Affichage.Emoji(c.Animal?.Espece) @c.Animal?.Nom</td>
+                <td>@c.Veterinaire?.NomComplet</td>
+                <td>@(c.Motif ?? "–")</td>
+                <td><span class="statut @Affichage.ClasseStatut(c.Statut)">@Affichage.Libelle(c.Statut)</span></td>
+                <td><div class="actions"><a asp-controller="Consultations" asp-action="Details" asp-route-id="@c.Id" class="btn btn-sm btn-discret">Voir</a></div></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

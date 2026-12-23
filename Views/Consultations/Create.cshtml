@@ -1,0 +1,36 @@
+@model Consultation
+@{ ViewData["Title"] = "Planifier une consultation"; }
+<div class="etroit">
+    <a class="retour" asp-action="Index">← Consultations</a>
+    <div class="entete"><h1>Planifier une consultation</h1></div>
+    <form asp-action="Create" method="post" class="panneau panneau-corps">
+        <div asp-validation-summary="ModelOnly"></div>
+        <div class="row g-4">
+    <div class="col-md-6">
+        <label asp-for="AnimalId" class="form-label"></label>
+        <select asp-for="AnimalId" asp-items="ViewBag.AnimalId" class="form-select" required>
+            <option value="">Choisir un animal</option>
+        </select>
+        <span asp-validation-for="AnimalId"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="VeterinaireId" class="form-label"></label>
+        <select asp-for="VeterinaireId" asp-items="ViewBag.VeterinaireId" class="form-select" required>
+            <option value="">Choisir un vétérinaire</option>
+        </select>
+        <span asp-validation-for="VeterinaireId"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DateHeure" class="form-label"></label>
+        <input asp-for="DateHeure" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" required />
+        <span asp-validation-for="DateHeure"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Motif" class="form-label"></label> <span class="text-secondary fw-normal">(facultatif)</span>
+        <textarea asp-for="Motif" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Motif"></span>
+    </div>
+        </div>
+        <div class="pied-form"><button type="submit" class="btn btn-primary">Planifier</button><a asp-action="Index" class="btn btn-discret">Annuler</a></div>
+    </form>
+</div>

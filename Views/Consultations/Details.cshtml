@@ -1,0 +1,38 @@
+@model Consultation
+@{ ViewData["Title"] = "Consultation"; }
+<div class="etroit">
+    <a class="retour" asp-action="Index">← Consultations</a>
+    <div class="entete">
+        <div class="d-flex align-items-center gap-3"><h1>Consultation</h1><span class="statut @Affichage.ClasseStatut(Model.Statut)">@Affichage.Libelle(Model.Statut)</span></div>
+        @if (Model.Statut == StatutConsultation.Planifiee)
+        {
+            <div class="actions">
+                <a asp-action="Cloturer" asp-route-id="@Model.Id" class="btn btn-primary">Clôturer</a>
+                <form asp-controller="Consultations" asp-action="Annuler" asp-route-id="@Model.Id" method="post" data-confirm="Annuler cette consultation ? Cette action est définitive."><button type="submit" class="btn btn-supprimer">Annuler</button></form>
+            </div>
+        }
+    </div>
+    <div class="panneau panneau-corps">
+    <dl class="fiche">
+        <div><dt>Animal</dt><dd><a asp-controller="Animaux" asp-action="Details" asp-route-id="@Model.AnimalId">@Model.Animal?.Nom</a></dd></div>
+        <div><dt>Propriétaire</dt><dd>@Model.Animal?.Proprietaire?.NomComplet</dd></div>
+        <div><dt>Vétérinaire</dt><dd>@Model.Veterinaire?.NomComplet</dd></div>
+        <div><dt>Date</dt><dd>@Model.DateHeure.ToString("dd/MM/yyyy HH:mm")</dd></div>
+        <div><dt>Motif</dt><dd>@(Model.Motif ?? "–")</dd></div>
+    </dl>
+    </div>
+    @if (Model.Statut == StatutConsultation.Terminee)
+    {
+        <section class="panneau">
+            <div class="panneau-titre"><h2>Compte rendu</h2></div>
+            <div class="panneau-corps">
+                <strong>Diagnostic</strong>
+                <p class="texte-medical">@Model.Diagnostic</p>
+                <strong>Traitement prescrit</strong>
+                <p class="texte-medical">@Model.TraitementPrescrit</p>
+                <strong>Coût total</strong>
+                <p class="nombre fs-4 fw-bold mb-0">@Model.CoutTotal.ToString("N2")</p>
+            </div>
+        </section>
+    }
+</div>

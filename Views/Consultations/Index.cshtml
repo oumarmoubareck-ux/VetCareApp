@@ -1,0 +1,55 @@
+@model IEnumerable<Consultation>
+@{
+    ViewData["Title"] = "Consultations";
+    var filtre = (StatutConsultation?)ViewBag.Statut;
+}
+<div class="entete">
+    <div><h1>Consultations</h1><p>Rendez-vous planifiés et historique</p></div>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Planifier une consultation</a>
+</div>
+<nav class="onglets" aria-label="Filtrer par statut">
+    <a asp-action="Index" class="@(filtre == null ? "actif" : "")">Toutes</a>
+    @foreach (var s in Enum.GetValues<StatutConsultation>())
+    {
+        <a asp-action="Index" asp-route-statut="@s" class="@(filtre == s ? "actif" : "")">@(Affichage.Libelle(s))s</a>
+    }
+</nav>
+<div class="panneau">
+@if (Model.Any())
+{
+    <div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th>Date</th><th>Animal</th><th>Vétérinaire</th><th>Motif</th><th>Statut</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td class="nombre">@c.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+                <td><a class="identite" asp-action="Details" asp-route-id="@c.Id"><span class="avatar animal" aria-hidden="true">@Affichage.Emoji(c.Animal?.Espece)</span><span>@c.Animal?.Nom</span></a></td>
+                <td>@c.Veterinaire?.NomComplet</td>
+                <td>@(c.Motif ?? "–")</td>
+                <td><span class="statut @Affichage.ClasseStatut(c.Statut)">@Affichage.Libelle(c.Statut)</span></td>
+                <td>
+                    <div class="actions">
+                    @if (c.Statut == StatutConsultation.Planifiee)
+                    {
+                        <a asp-action="Cloturer" asp-route-id="@c.Id" class="btn btn-sm btn-discret">Clôturer</a>
+                        <form asp-controller="Consultations" asp-action="Annuler" asp-route-id="@c.Id" method="post" data-confirm="Annuler cette consultation ? Cette action est définitive."><button type="submit" class="btn btn-sm btn-supprimer">Annuler</button></form>
+                    }
+                    else
+                    {
+                        <a asp-action="Details" asp-route-id="@c.Id" class="btn btn-sm btn-discret">Voir</a>
+                    }
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}
+else
+{
+    <div class="vide"><i class="bi bi-calendar2-week" aria-hidden="true"></i><p>Aucune consultation à afficher.</p></div>
+}
+</div>

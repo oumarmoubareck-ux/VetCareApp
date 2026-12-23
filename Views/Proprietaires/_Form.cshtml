@@ -1,0 +1,34 @@
+@model Proprietaire
+<div asp-validation-summary="ModelOnly"></div>
+<div class="row g-4">
+    <div class="col-md-6">
+        <label asp-for="Prenom" class="form-label"></label>
+        <input asp-for="Prenom" class="form-control" required />
+        <span asp-validation-for="Prenom"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Nom" class="form-label"></label>
+        <input asp-for="Nom" class="form-control" required />
+        <span asp-validation-for="Nom"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Telephone" class="form-label"></label>
+        <input asp-for="Telephone" type="tel" class="form-control" required />
+        <span asp-validation-for="Telephone"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" type="email" class="form-control" required />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <div class="col-md-12">
+        <label asp-for="AdressePostale" class="form-label"></label>
+        <input asp-for="AdressePostale" class="form-control" required />
+        <span asp-validation-for="AdressePostale"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DateInscription" class="form-label"></label>
+        <input asp-for="DateInscription" type="date" class="form-control" required />
+        <span asp-validation-for="DateInscription"></span>
+    </div>
+</div>

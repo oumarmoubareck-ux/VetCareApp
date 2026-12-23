@@ -1,0 +1,38 @@
+@model IEnumerable<Consultation>
+@{
+    ViewData["Title"] = "Tableau de bord";
+    var prochaines = (List<Consultation>)ViewBag.Prochaines;
+    var revenu = (decimal)ViewBag.RevenuMois;
+}
+<div class="entete">
+    <div><h1>Tableau de bord</h1><p>@DateTime.Today.ToString("dddd d MMMM yyyy")</p></div>
+    <a class="btn btn-primary" asp-controller="Consultations" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Nouvelle consultation</a>
+</div>
+<div class="chiffres">
+    <a class="chiffre" asp-controller="Animaux" asp-action="Index"><span>Animaux</span><strong>@ViewBag.TotalAnimaux</strong></a>
+    <a class="chiffre" asp-controller="Proprietaires" asp-action="Index"><span>Propriétaires</span><strong>@ViewBag.TotalProprietaires</strong></a>
+    <a class="chiffre" asp-controller="Veterinaires" asp-action="Index"><span>Vétérinaires</span><strong>@ViewBag.TotalVeterinaires</strong></a>
+    <div class="chiffre revenu"><span>Revenu du mois</span><strong>@revenu.ToString("N2")</strong></div>
+</div>
+<section class="panneau">
+    <div class="panneau-titre"><h2>Aujourd'hui</h2></div>
+    @if (Model.Any())
+    {
+        <partial name="_ListeConsultations" model="Model" />
+    }
+    else
+    {
+        <div class="vide"><i class="bi bi-calendar2-check" aria-hidden="true"></i><p>Aucune consultation aujourd'hui.</p></div>
+    }
+</section>
+<section class="panneau">
+    <div class="panneau-titre"><h2>Prochaines consultations</h2><a asp-controller="Consultations" asp-action="Index">Tout voir</a></div>
+    @if (prochaines.Any())
+    {
+        <partial name="_ListeConsultations" model="prochaines" />
+    }
+    else
+    {
+        <div class="vide"><p>Rien de planifié pour les jours suivants.</p></div>
+    }
+</section>

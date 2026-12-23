@@ -1,0 +1,48 @@
+@model Animal
+<div asp-validation-summary="ModelOnly"></div>
+<div class="row g-4">
+    <div class="col-md-6">
+        <label asp-for="Nom" class="form-label"></label>
+        <input asp-for="Nom" class="form-control" required />
+        <span asp-validation-for="Nom"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Espece" class="form-label"></label>
+        <select asp-for="Espece" class="form-select" required>
+            <option value="">Choisir une espèce</option>
+            <option value="Chien">Chien</option>
+            <option value="Chat">Chat</option>
+            <option value="Oiseau">Oiseau</option>
+            <option value="Lapin">Lapin</option>
+            <option value="Autre">Autre</option>
+        </select>
+        <span asp-validation-for="Espece"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Race" class="form-label"></label> <span class="text-secondary fw-normal">(facultatif)</span>
+        <input asp-for="Race" class="form-control" />
+        <span asp-validation-for="Race"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DateNaissance" class="form-label"></label>
+        <input asp-for="DateNaissance" type="date" class="form-control" required max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="DateNaissance"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Poids" class="form-label"></label>
+        <input asp-for="Poids" type="number" class="form-control" required min="0.01" max="500" step="0.01" />
+        <span asp-validation-for="Poids"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="NumeroPuce" class="form-label"></label> <span class="text-secondary fw-normal">(facultatif)</span>
+        <input asp-for="NumeroPuce" class="form-control" />
+        <span asp-validation-for="NumeroPuce"></span>
+    </div>
+    <div class="col-md-12">
+        <label asp-for="ProprietaireId" class="form-label"></label>
+        <select asp-for="ProprietaireId" asp-items="ViewBag.ProprietaireId" class="form-select" required>
+            <option value="">Choisir un propriétaire</option>
+        </select>
+        <span asp-validation-for="ProprietaireId"></span>
+    </div>
+</div>

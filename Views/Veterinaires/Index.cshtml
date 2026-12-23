@@ -1,0 +1,41 @@
+@model IEnumerable<Veterinaire>
+@{ ViewData["Title"] = "Vétérinaires"; }
+<div class="entete">
+    <div><h1>Vétérinaires</h1><p>L'équipe médicale du cabinet</p></div>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Ajouter un vétérinaire</a>
+</div>
+<form method="get" class="filtres" role="search">
+    <input type="search" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Nom, matricule ou spécialité" aria-label="Nom, matricule ou spécialité" />
+    <button type="submit" class="btn btn-discret">Rechercher</button>
+</form>
+<div class="panneau">
+@if (Model.Any())
+{
+    <div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th>Vétérinaire</th><th>Spécialité</th><th>Matricule</th><th>Téléphone</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><a class="identite" asp-action="Details" asp-route-id="@item.Id"><span class="avatar" aria-hidden="true">@Affichage.Initiales(item)</span><span>@item.NomComplet<small>@item.Email</small></span></a></td>
+                <td>@item.Specialite</td>
+                <td class="nombre">@item.Matricule</td>
+                <td class="nombre">@item.Telephone</td>
+                <td>
+                    <div class="actions">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-discret">Modifier</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-supprimer">Supprimer</a>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}
+else
+{
+    <div class="vide"><i class="bi bi-person-badge" aria-hidden="true"></i><p>Aucun vétérinaire trouvé.</p></div>
+}
+</div>

@@ -1,0 +1,43 @@
+@model IEnumerable<Animal>
+@{ ViewData["Title"] = "Animaux"; }
+<div class="entete">
+    <div><h1>Animaux</h1><p>Les patients suivis par le cabinet</p></div>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Ajouter un animal</a>
+</div>
+<form method="get" class="filtres" role="search">
+    <input type="search" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Nom ou numéro de puce" aria-label="Nom ou numéro de puce" />
+    <select name="espece" asp-items="ViewBag.Especes" class="form-select" aria-label="Espèce"><option value="">Toutes les espèces</option></select>
+    <button type="submit" class="btn btn-discret">Rechercher</button>
+</form>
+<div class="panneau">
+@if (Model.Any())
+{
+    <div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th>Animal</th><th>Race</th><th>Âge</th><th>Poids</th><th>Propriétaire</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><a class="identite" asp-action="Details" asp-route-id="@item.Id"><span class="avatar animal" aria-hidden="true">@Affichage.Emoji(item.Espece)</span><span>@item.Nom<small>@item.Espece</small></span></a></td>
+                <td>@(item.Race ?? "–")</td>
+                <td class="nombre">@item.AgeTexte</td>
+                <td class="nombre">@item.Poids.ToString("0.##") kg</td>
+                <td>@item.Proprietaire?.NomComplet</td>
+                <td>
+                    <div class="actions">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-discret">Modifier</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-supprimer">Supprimer</a>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}
+else
+{
+    <div class="vide"><i class="bi bi-heart-pulse" aria-hidden="true"></i><p>Aucun animal trouvé.</p></div>
+}
+</div>

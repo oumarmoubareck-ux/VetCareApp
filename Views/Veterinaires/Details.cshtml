@@ -1,0 +1,30 @@
+@model Veterinaire
+@{ ViewData["Title"] = Model.NomComplet; }
+<a class="retour d-block" asp-action="Index">← Vétérinaires</a>
+<div class="entete">
+    <div class="d-flex align-items-center gap-3">
+        <span class="avatar grand" aria-hidden="true">@Affichage.Initiales(Model)</span>
+        <div><h1>@Model.NomComplet</h1><p>@Model.Specialite</p></div>
+    </div>
+    <div class="actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-discret">Modifier</a>
+    </div>
+</div>
+<div class="panneau panneau-corps">
+    <dl class="fiche">
+            <div><dt>Matricule</dt><dd>@Model.Matricule</dd></div>
+            <div><dt>Téléphone</dt><dd>@Model.Telephone</dd></div>
+            <div><dt>Email</dt><dd>@Model.Email</dd></div>
+    </dl>
+</div>
+<section class="panneau">
+    <div class="panneau-titre"><h2>Agenda</h2></div>
+    @if (Model.Consultations.Any())
+    {
+        <partial name="_ListeConsultations" model="Model.Consultations.OrderByDescending(c => c.DateHeure)" />
+    }
+    else
+    {
+        <div class="vide"><p>Aucune consultation pour ce vétérinaire.</p></div>
+    }
+</section>

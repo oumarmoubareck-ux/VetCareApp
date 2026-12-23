@@ -1,0 +1,9 @@
+@{
+    var introuvable = (int?)ViewBag.Code == 404;
+    ViewData["Title"] = introuvable ? "Page introuvable" : "Erreur";
+}
+<div class="panneau vide">
+    <h1 class="mb-2">@(introuvable ? "Page introuvable" : "Une erreur est survenue")</h1>
+    <p class="mb-4">@(introuvable ? "Cette fiche n'existe pas ou a été supprimée." : "L'opération n'a pas abouti. Revenez en arrière puis réessayez.")</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Retour au tableau de bord</a>
+</div>

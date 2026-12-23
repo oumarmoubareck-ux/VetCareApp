@@ -1,0 +1,13 @@
+@model Proprietaire
+@{ ViewData["Title"] = "Supprimer"; }
+<div class="etroit">
+    <a class="retour" asp-action="Index">← Propriétaires</a>
+    <div class="panneau panneau-corps">
+        <h1 class="mb-3">Supprimer @Model.NomComplet ?</h1>
+        <p>Cette action est définitive. La suppression est refusée si des animaux sont encore rattachés à ce propriétaire.</p>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="pied-form">
+            <button type="submit" class="btn btn-danger">Supprimer</button>
+            <a asp-action="Index" class="btn btn-discret">Annuler</a>
+        </form>
+    </div>
+</div>
